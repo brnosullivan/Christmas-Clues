@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-IE"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fbefd3"><title>Christmas Clues • A picture puzzle</title>
+<meta name="theme-color" content="#fbefd3"><title>Christmas SWYS • A picture puzzle</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#25251e;--red:#b12f1e;--pine:#174d41;--page:#fbefd3;--foot:clamp(69px,9.3svh,89px);--head:clamp(66px,9svh,86px);--edge:clamp(16px,3.8vw,95px);font:17px/1.35 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--page)}
 body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:var(--head) minmax(0,1fr) calc(var(--foot) + env(safe-area-inset-bottom));overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -37,8 +37,19 @@ main{position:relative;overflow:hidden;touch-action:none;user-select:none;-webki
 #marks,#ring{pointer-events:none;position:absolute;inset:0}
 #ring{border:3px solid #ac2417;border-radius:49% 53% 48% 55%;box-shadow:0 0 0 1.6px #fff3cc,inset 0 0 0 1.6px #fff3cc;inset:auto;transform:translate(-50%,-50%) rotate(-5deg)}
 #ring:after{content:'';position:absolute;inset:-3% -2% -2% -3%;border:calc(1.4px * var(--inv)) solid #ab2418;border-radius:53% 47% 54% 46%;transform:rotate(8deg)}
-.mark{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--inv)) rotate(-6deg);color:#ab2815;filter:drop-shadow(1px 1px 0 #fff8df) drop-shadow(-1px -1px 0 #fff8df)}
-.mark svg{width:27px;height:27px}
+.mark,#ring.solved{
+ position:absolute;box-sizing:border-box;pointer-events:none;
+ transform:translate(-50%,-50%) rotate(-3deg);
+ border:calc(3.4px * var(--inv)) solid #007657;
+ border-radius:50% 53% 48% 54% / 54% 46% 52% 47%;
+ box-shadow:0 0 0 calc(1.5px * var(--inv)) #fff9db,inset 0 0 0 calc(1.5px * var(--inv)) #fff9db;
+}
+.mark{min-width:calc(23px * var(--inv));min-height:calc(23px * var(--inv))}
+#ring.solved:after{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .mark.just-found{animation:circle-clue .62s ease-out}
+ @keyframes circle-clue{from{transform:translate(-50%,-50%) rotate(-7deg) scale(1.22);background:#ffdf7480}to{transform:translate(-50%,-50%) rotate(-3deg) scale(1);background:transparent}}
+}
 footer{padding-bottom:env(safe-area-inset-bottom)}
 #hint{justify-self:start}
 #guess{width:min(46vw,700px);display:flex;align-items:center;gap:16px}
@@ -95,6 +106,38 @@ p{margin:.86em 0;line-height:1.44}
 @media(max-height:540px){:root{--head:46px;--foot:52px}header{grid-template-columns:1fr auto 1fr;grid-template-rows:auto;gap:4px}h1{grid-column:2;grid-row:auto;padding:0}.titleArt{width:min(40vw,265px)}.robin,.sprig,#score span,#journal span{display:none}#help,#journal{min-width:34px}#guess label{height:37px}#guess button{min-height:37px;font-size:1rem}#clue{padding:6px 12px}#info small{font-size:.9rem}}
 
 .no{font-size:.95rem;width:1.26em;text-align:right;color:#7a3423;flex:none}.entry:nth-child(odd) .thumb{transform:rotate(-1.4deg)}.entry:nth-child(even) .thumb{transform:rotate(.9deg)}@media(max-width:440px){.entry{gap:9px}.thumb{width:57px;height:45px}}
+
+/* Edition switcher */
+.game-tools{display:flex;align-items:center;gap:clamp(4px,1vw,18px);min-width:0}
+#games{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;margin-inline-start:-6px;color:var(--ink);background:none;border:none;cursor:pointer}
+#games svg{width:31px;height:31px}
+#games:is(:hover,:focus-visible){color:#a53627}
+#dialog:has(#game-list){width:min(360px,calc(100vw - 24px))}
+#dialog:has(#game-list) #content{padding:0 20px 10px}
+#game-list a{display:flex;text-align:left;align-items:center;gap:12px;padding:15px 3px;color:var(--ink);text-decoration:none;font:700 clamp(18px,5vw,22px)/1.2 Georgia,serif}
+#game-list a+a{border-top:1px dashed currentColor}
+#game-list a>svg{width:48px;height:auto;flex:none}
+#game-list small{display:block;font:italic normal 16px/1.35 Georgia,serif;margin-top:3px}
+#game-list a::after{content:'›';font:normal 32px Georgia,serif;margin-left:auto}
+#game-list a[aria-current]::after{content:'✓';font-size:21px;color:#216048}
+#game-list a:is(:hover,:focus-visible){color:#a53627}
+#game-list a:focus-visible,#games:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(max-width:980px){.game-tools progress{display:none}}
+@media(max-width:760px){.game-tools{gap:2px}}
+@media(max-width:400px),(max-height:540px){.game-tools #score span{display:none}}
+@media(max-width:510px) and (max-height:540px){.game-tools #score{font-size:14px;gap:2px}#games{width:38px}#games svg{width:26px}header h1 .titleArt{width:35vw}}
+
+@media(max-width:980px){
+  .game-tools #score span{display:none}
+}
+@media(min-width:761px) and (max-width:880px){
+  header .sprig{display:none}
+  header .titleArt{width:37vw}
+}
+@media(max-width:600px) and (min-height:541px){
+  header{grid-template-columns:auto 1fr}
+  header nav{justify-self:end}
+}
 </style></head>
 <body>
 <svg class="defs" aria-hidden="true"><defs>
@@ -111,8 +154,11 @@ p{margin:.86em 0;line-height:1.44}
 <symbol id="close" viewBox="0 0 24 24"><path d="M4 5L20 19M5 20L19 4" stroke-width="2.5"/></symbol>
 <symbol id="minus" viewBox="0 0 38 38"><path fill="#b73920" d="M21 24L25 20 36 32Q36 36 32 36Z"/><path fill="#fdf2d9" d="M13 2C30 1 32 25 15 26C-1 27-3 3 13 2Z"/><path stroke-width="2.4" d="M8 14L21 14"/></symbol><symbol id="plus" viewBox="0 0 38 38"><path fill="#b73920" d="M21 24L25 20 36 32Q36 36 32 36Z"/><path fill="#fdf2d9" d="M13 2C30 1 32 25 15 26C-1 27-3 3 13 2Z"/><path stroke-width="2.4" d="M8 14L21 14M14 8L14 20"/></symbol>
 </defs></svg><header>
-<div id="score" aria-live="polite"><span>Found</span><strong id="total">0</strong><i>of</i> 50<progress id="progress" max="50" value="0" aria-label="Clues found"></progress></div>
-<h1 aria-label="Christmas Clues"><svg class="robin" viewBox="0 0 100 80" aria-hidden="true">
+<div class="game-tools">
+<button type="button" id="games" title="Switch game" aria-label="Switch game" aria-haspopup="dialog" aria-controls="dialog">
+<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 8Q16 7 28 8M4 16L26 15.7M4 24Q17 23 28 23.6"/></svg>
+</button><div id="score" aria-live="polite"><span>Found</span><strong id="total">0</strong><i>of</i> 50<progress id="progress" max="50" value="0" aria-label="Clues found"></progress></div></div>
+<h1 aria-label="Christmas SWYS"><svg class="robin" viewBox="0 0 100 80" aria-hidden="true">
 <g stroke="#27221c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M22 73Q62 65 88 69M39 71L31 67M65 68L83 62M54 57L57 69 62 70M48 54L45 69 50 71M46 69L42 72M57 68L54 71"/>
 <path fill="#423c30" d="M44 47L4 48 9 54 34 54 12 57 16 60 41 55"/>
@@ -121,7 +167,7 @@ p{margin:.86em 0;line-height:1.44}
 <path fill="#d53b23" stroke="none" d="M73 18C61 18 67 28 58 34Q47 47 60 54C71 59 83 44 83 32Q84 18 73 18"/>
 <path fill="#82643d" d="M56 31Q43 30 23 52Q57 50 56 31Z"/><path d="M29 51L48 38M35 50L50 40M41 49L52 41M38 40L48 33M56 22L60 23M51 25L56 25M36 55L40 55M40 57L44 57M21 51L13 51" stroke-width="1.1"/>
 <path fill="#27221c" d="M83 25L96 19 85 29Z"/><circle fill="#221d1a" cx="75" cy="24" r="2.3"/><path d="M87 12L91 6M82 10L82 4M91 15L99 12"/>
-</g></svg><svg class="titleArt" viewBox="0 0 481.40000000000015 54" aria-hidden="true"><path transform="translate(2 5) rotate(-4 15.5 21)" fill-rule="evenodd" d="M30 2L30 17 26 17Q24 5 18 5C9 5 9 37 18 37Q25 37 27 26L31 27C30 36 25 43 16 43C6 43 1 36 1 22C1 7 8 0 17 0Q23 0 26 4L27 1Z"/><path transform="translate(34.6 6) rotate(-1 18 21)" fill-rule="evenodd" d="M1 1L17 0 17 5 14 6 14 18 23 17 23 6 20 5 20 1 36 1 36 5 33 6 32 36 36 37 36 42 20 42 20 37 23 36 23 23 14 23 14 37 17 38 17 42 1 42 1 38 5 37 4 6 1 5Z"/><path transform="translate(72.2 4) rotate(2 17 21)" fill-rule="evenodd" d="M1 1L18 0Q32 0 32 11Q32 19 24 21Q30 22 30 31L31 37 34 37 34 42Q22 45 21 37L20 29Q20 23 14 24L14 37 17 38 17 42 1 42 1 38 5 37 4 6 1 5ZM14 5V19Q22 19 22 12Q22 4 14 5Z"/><path transform="translate(107.80000000000001 5) rotate(-2 8.5 21)" fill-rule="evenodd" d="M0 1L17 0 17 5 13 6 14 36 17 37 17 42 0 42 0 38 4 37 4 6 0 5Z"/><path transform="translate(126.4 6) rotate(-2 14.5 21)" fill-rule="evenodd" d="M27 1L27 15 23 15Q21 5 15 5C9 5 8 11 14 14L21 18C36 27 27 44 14 43Q9 43 5 40L4 42 1 42 1 27 5 27Q7 38 14 38C21 38 21 31 16 28L8 23C-5 15 2 -1 14 0Q20 0 23 3L24 1Z"/><path transform="translate(157 5) rotate(2 16 21)" fill-rule="evenodd" d="M0 1L32 0 32 16 28 16Q27 5 21 5L21 36 26 37 26 42 7 42 7 38 11 37 11 5Q5 6 4 16L0 16Z"/><path transform="translate(190.6 4) rotate(-1 22 21)" fill-rule="evenodd" d="M1 1L16 0 22 25 28 1 43 1 43 5 39 6 40 36 44 37 44 42 27 42 27 38 31 37 30 11 22 42 17 42 10 12 10 36 14 37 14 42 0 42 0 38 4 36 5 6 1 5Z"/><path transform="translate(236.2 6) rotate(1 17.5 21)" fill-rule="evenodd" d="M0 38L3 37 12 1 23 0 32 37 35 38 35 42 18 42 18 38 21 37 20 31 10 31 9 37 13 38 13 42 0 42ZM11 26L19 26 15 9Z"/><path transform="translate(272.8 5) rotate(3 14.5 21)" fill-rule="evenodd" d="M27 1L27 15 23 15Q21 5 15 5C9 5 8 11 14 14L21 18C36 27 27 44 14 43Q9 43 5 40L4 42 1 42 1 27 5 27Q7 38 14 38C21 38 21 31 16 28L8 23C-5 15 2 -1 14 0Q20 0 23 3L24 1Z"/><path transform="translate(317.40000000000003 6) rotate(-3 15.5 21)" fill-rule="evenodd" d="M30 2L30 17 26 17Q24 5 18 5C9 5 9 37 18 37Q25 37 27 26L31 27C30 36 25 43 16 43C6 43 1 36 1 22C1 7 8 0 17 0Q23 0 26 4L27 1Z"/><path transform="translate(350.00000000000006 4) rotate(2 14.5 21)" fill-rule="evenodd" d="M1 1L19 0 19 5 14 6 14 37Q23 38 25 25L29 25 28 42 0 42 0 38 4 37 4 6 1 5Z"/><path transform="translate(380.6000000000001 6) rotate(-2 17.5 21)" fill-rule="evenodd" d="M0 1L18 0 18 5 14 6 14 30Q14 37 20 37Q26 37 26 30L25 6 21 5 21 1 35 1 35 5 32 6 32 29Q32 43 18 43Q4 43 4 30L4 6 0 5Z"/><path transform="translate(417.2000000000001 5) rotate(1 15 21)" fill-rule="evenodd" d="M0 0L29 1 29 15 25 15Q24 4 14 5L14 18Q19 19 19 13L23 13 23 29 19 29Q19 23 14 23L14 37Q25 39 26 26L30 26 29 42 0 42 0 38 4 37 4 5 0 5Z"/><path transform="translate(448.8000000000001 4) rotate(4 14.5 21)" fill-rule="evenodd" d="M27 1L27 15 23 15Q21 5 15 5C9 5 8 11 14 14L21 18C36 27 27 44 14 43Q9 43 5 40L4 42 1 42 1 27 5 27Q7 38 14 38C21 38 21 31 16 28L8 23C-5 15 2 -1 14 0Q20 0 23 3L24 1Z"/></svg><svg class="sprig" viewBox="0 0 90 76" aria-hidden="true">
+</g></svg><svg class="titleArt" viewBox="0 0 480 54" aria-hidden="true"><path transform="translate(2 5) rotate(-4 15.5 21)" fill-rule="evenodd" d="M30 2L30 17 26 17Q24 5 18 5C9 5 9 37 18 37Q25 37 27 26L31 27C30 36 25 43 16 43C6 43 1 36 1 22C1 7 8 0 17 0Q23 0 26 4L27 1Z"/><path transform="translate(34.6 6) rotate(-1 18 21)" fill-rule="evenodd" d="M1 1L17 0 17 5 14 6 14 18 23 17 23 6 20 5 20 1 36 1 36 5 33 6 32 36 36 37 36 42 20 42 20 37 23 36 23 23 14 23 14 37 17 38 17 42 1 42 1 38 5 37 4 6 1 5Z"/><path transform="translate(72.2 4) rotate(2 17 21)" fill-rule="evenodd" d="M1 1L18 0Q32 0 32 11Q32 19 24 21Q30 22 30 31L31 37 34 37 34 42Q22 45 21 37L20 29Q20 23 14 24L14 37 17 38 17 42 1 42 1 38 5 37 4 6 1 5ZM14 5V19Q22 19 22 12Q22 4 14 5Z"/><path transform="translate(107.80000000000001 5) rotate(-2 8.5 21)" fill-rule="evenodd" d="M0 1L17 0 17 5 13 6 14 36 17 37 17 42 0 42 0 38 4 37 4 6 0 5Z"/><path transform="translate(126.4 6) rotate(-2 14.5 21)" fill-rule="evenodd" d="M27 1L27 15 23 15Q21 5 15 5C9 5 8 11 14 14L21 18C36 27 27 44 14 43Q9 43 5 40L4 42 1 42 1 27 5 27Q7 38 14 38C21 38 21 31 16 28L8 23C-5 15 2 -1 14 0Q20 0 23 3L24 1Z"/><path transform="translate(157 5) rotate(2 16 21)" fill-rule="evenodd" d="M0 1L32 0 32 16 28 16Q27 5 21 5L21 36 26 37 26 42 7 42 7 38 11 37 11 5Q5 6 4 16L0 16Z"/><path transform="translate(190.6 4) rotate(-1 22 21)" fill-rule="evenodd" d="M1 1L16 0 22 25 28 1 43 1 43 5 39 6 40 36 44 37 44 42 27 42 27 38 31 37 30 11 22 42 17 42 10 12 10 36 14 37 14 42 0 42 0 38 4 36 5 6 1 5Z"/><path transform="translate(236.2 6) rotate(1 17.5 21)" fill-rule="evenodd" d="M0 38L3 37 12 1 23 0 32 37 35 38 35 42 18 42 18 38 21 37 20 31 10 31 9 37 13 38 13 42 0 42ZM11 26L19 26 15 9Z"/><path transform="translate(272.8 5) rotate(3 14.5 21)" fill-rule="evenodd" d="M27 1L27 15 23 15Q21 5 15 5C9 5 8 11 14 14L21 18C36 27 27 44 14 43Q9 43 5 40L4 42 1 42 1 27 5 27Q7 38 14 38C21 38 21 31 16 28L8 23C-5 15 2 -1 14 0Q20 0 23 3L24 1Z"/><path fill="#174d41" transform="translate(319 6) rotate(-3 14 21)" fill-rule="evenodd" d="M27 1L27 15 23 15Q21 5 15 5C9 5 8 11 14 14L21 18C36 27 27 44 14 43Q9 43 5 40L4 42 1 42 1 27 5 27Q7 38 14 38C21 38 21 31 16 28L8 23C-5 15 2 -1 14 0Q20 0 23 3L24 1Z"/><path fill="#174d41" transform="translate(351 5) rotate(1 26 21)" fill-rule="evenodd" d="M0 1L18 0 18 5 14 6 19 29 24 2 32 1 38 29 42 6 38 5 38 1 52 1 52 5 49 6 41 42 32 43 26 19 21 42 12 43 4 6 0 5Z"/><path fill="#174d41" transform="translate(405 6) rotate(-2 19 21)" fill-rule="evenodd" d="M0 1L19 0 19 5 15 6 22 19 28 6 24 5 24 1 39 1 39 5 35 6 25 25 25 36 30 37 30 42 9 43 9 38 14 37 14 25 4 6 0 5Z"/><path fill="#174d41" transform="translate(446 4) rotate(3 14 21)" fill-rule="evenodd" d="M27 1L27 15 23 15Q21 5 15 5C9 5 8 11 14 14L21 18C36 27 27 44 14 43Q9 43 5 40L4 42 1 42 1 27 5 27Q7 38 14 38C21 38 21 31 16 28L8 23C-5 15 2 -1 14 0Q20 0 23 3L24 1Z"/></svg><svg class="sprig" viewBox="0 0 90 76" aria-hidden="true">
 <g stroke="#24261d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
 <path fill="#2a6253" d="M36 48Q26 37 17 42Q19 28 8 27Q17 22 9 9Q22 17 27 9Q26 24 40 20Q31 32 41 38Z"/>
 <path fill="#316854" d="M39 47Q55 41 49 29Q62 35 64 21Q70 31 86 23Q73 37 83 43Q68 39 69 55Q59 45 53 57Z"/>
@@ -320,7 +366,8 @@ function say(msg,good=false){
 function update(){
  $('total').textContent=found.size;$('progress').value=found.size;
  $('marks').innerHTML=showMarks?[...found].map(i=>{
- const [l,t,r,b]=clues[i];return '<span class="mark" style="left:'+((r-l)*.76+l)+'px;top:'+((b-t)*.26+t)+'px">'+icon('tick')+'</span>'
+ const [l,t,r,b]=clues[i];
+ return `<span aria-hidden="true" class="mark" data-clue="${i}" style="left:${(l+r)/2}px;top:${(t+b)/2}px;width:${r-l+9}px;height:${b-t+9}px"></span>`
  }).join(''):'';
  $('hint').disabled=found.size===clues.length;
 }
@@ -328,7 +375,9 @@ function clearClue(){sel=-1;$('clue').hidden=true;$('ring').hidden=true}
 function choose(i,locate=false){
  sel=i;$('toast').hidden=true;
  const [l,t,r,b,cat,name,h1,h2]=clues[i],n=hints[i]||0,done=found.has(i);
- $('ring').hidden=$('clue').hidden=false;
+ $('clue').hidden=false;
+ $('ring').classList.toggle('solved',done);
+ $('ring').hidden=done && showMarks;
  const length=words(name),tip=n===1?h1:n===2?h2:n===3?name.split(' ').map(s=>s[0]+s.slice(1).replace(/[a-z0-9]/gi,'·')).join(' '):'';
  $('info').innerHTML='<b>'+(done?'✓ '+name:cat+' ('+length+')')+'</b>'+(tip&&!done?'<small>'+tip+'</small>':'');
  $('more').hidden=done;$('more').textContent=['Hint','Another hint','First letters','Reveal'][n];
@@ -353,6 +402,7 @@ $('clear').onclick=clearClue;$('more').onclick=$('hint').onclick=giveHint;
 $('hint').setAttribute('aria-label','Get a hint');
 function solve(i){
  found.add(i);save();update();clearClue();answer.value='';
+ $('marks').querySelector('[data-clue="'+i+'"]')?.classList.add('just-found');
  const [x,y]=mid(i);
  if(x*scale+dx<0||x*scale+dx>sw||y*scale+dy<0||y*scale+dy>sh)centre(x,y,scale);
  say((hints[i]===4?'Revealed · ':'✓ ')+clues[i][5],true);
@@ -393,8 +443,8 @@ function confirmReset(){
  $('back').onclick=()=>modal.close();$('restart').onclick=()=>{found.clear();hints={};answer.value='';save();update();clearClue();modal.close();fit();say('A fresh start. Happy hunting!')}
 }
 function help(){
- show('How to play','<p>Find <b>50 Christmas clues</b> in the village. Some are familiar objects. Others are visual puns on songs, films, books and traditions.</p><p><b>Spot an answer?</b> Type it below the picture and press Guess. You can answer in any order.</p><p><b>Tap a detail</b> to see its category. Numbers in brackets give the word lengths. Tap Hint for a nudge, then again for a stronger clue.</p><p><b>Drag</b> to move around. Pinch, scroll or use + and − to zoom. The little landscape fits the whole picture.</p><p class="sub">'+(saving?'This browser remembers your progress.':'Storage is unavailable. Progress lasts until you close this page.')+'</p><label><input id="toggle" type="checkbox" '+(showMarks?'checked':'')+'> Show ticks on solved clues</label><div class="options"><button class="danger" id="again">Start again</button><button class="primary" id="play">Got it</button></div>');
- $('toggle').onchange=e=>{showMarks=e.target.checked;save();update()};$('again').onclick=confirmReset;$('play').onclick=()=>modal.close()
+ show('How to play','<p>Find <b>50 Christmas clues</b> in the village. Some are familiar objects. Others are visual puns on songs, films, books and traditions.</p><p><b>Spot an answer?</b> Type it below the picture and press Guess. You can answer in any order.</p><p><b>Tap a detail</b> to see its category. Numbers in brackets give the word lengths. Tap Hint for a nudge, then again for a stronger clue.</p><p><b>Drag</b> to move around. Pinch, scroll or use + and − to zoom. The little landscape fits the whole picture.</p><p class="sub">'+(saving?'This browser remembers your progress.':'Storage is unavailable. Progress lasts until you close this page.')+'</p><label><input id="toggle" type="checkbox" '+(showMarks?'checked':'')+'> Outline solved clues in green</label><div class="options"><button class="danger" id="again">Start again</button><button class="primary" id="play">Got it</button></div>');
+ $('toggle').onchange=e=>{showMarks=e.target.checked;save();update();if(sel>=0&&found.has(sel))$('ring').hidden=showMarks};$('again').onclick=confirmReset;$('play').onclick=()=>modal.close()
 }
 function book(filter=0){
  let html='<div class="tabs">'+['All 50','Found '+found.size,'Left '+(50-found.size)].map((t,i)=>'<button data-tab="'+i+'" class="'+(i===filter?'active':'')+'">'+t+'</button>').join('')+'</div>';
@@ -428,5 +478,33 @@ document.addEventListener('keydown',e=>{
 });
 update();
 
+
+/* Game links work on GitHub Pages and with both files saved locally. */
+$('games').onclick=()=>{
+ const games=[
+  {title:'Christmas SWYS',id:'wintermere-1',url:location.protocol==='file:'?'./index.html':'./',icon:`<svg viewBox="0 0 64 58" aria-hidden="true" stroke="#1b4339" stroke-width="1.7" stroke-linejoin="round" fill="#387459">
+<path d="M31 38Q21 27 9 35Q14 23 3 19Q13 17 10 5Q17 13 27 8Q24 19 36 20Q27 26 31 38Z"/>
+<path d="M32 40Q38 28 34 19Q43 23 48 11Q50 22 61 19Q52 27 60 35Q49 32 49 43Q40 36 32 40Z"/>
+<path d="M16 15L33 41L52 24" fill="none" stroke="#f8eabd"/>
+<g fill="#bf3e29"><circle cx="27" cy="37" r="6"/><circle cx="39" cy="38" r="6"/><circle cx="32" cy="47" r="6"/></g><path stroke="#fff1d2" stroke-linecap="round" d="M24 35l1-1m11 2.5 1-1m-8 9.5 1-1"/></svg>`},
+  {title:'Ireland SWYS',id:'ireland-places-1',url:'./ireland.html',icon:`<svg viewBox="0 0 64 58" aria-hidden="true" fill="#33805b" stroke="#183d30" stroke-width="1.8" stroke-linejoin="round">
+<path d="M31 30Q34 46 23 54L28 56Q38 46 34 29Z"/>
+<path d="M32 32C28 25 10 17 17 7C21 1 29 3 32 9C37 1 45 4 47 10C50 19 38 24 32 32ZM32 32C21 27 15 15 6 22C0 27 4 34 10 36C3 44 14 53 21 47Q28 40 32 32ZM32 32C43 29 46 16 56 21C62 24 61 32 55 35C64 42 54 54 45 47Q37 42 32 32Z"/>
+<path d="M32 14V32L15 36M32 32L49 35" fill="none" stroke="#efdd9d"/></svg>`}
+ ];
+ const entries=games.map(game=>{
+  const storageKey='picture-hunt:'+game.id;
+  const active=key===storageKey;
+  let count=active?found.size:null;
+  if(!active){
+   try{count=new Set(JSON.parse(localStorage.getItem(storageKey))?.found||[]).size}catch{}
+  }
+  const score=count===null?'50 clues':count+' of 50 found';
+  return `<a href="${game.url}"${active?' aria-current="page"':''}>${game.icon}<span>${game.title}<small>${score}</small></span></a>`;
+ }).join('');
+ show('Choose a game','<div id="game-list">'+entries+'</div>');
+ const current=$('game-list').querySelector('[aria-current]');
+ if(current)current.onclick=e=>{e.preventDefault();modal.close()};
+};
 </script>
 </body></html>
